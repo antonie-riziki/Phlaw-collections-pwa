@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+
+@theme {
+  --color-brand: #d5131b;
+  --color-brand-dark: #a90e15;
+  --color-ink: #000000;
+  --color-body: #222222;
+  --color-muted: #5f5f5c;
+  --color-line: #e2e2de;
+  --color-paper: #f6f6f4;
+  --color-tag: #ffc531;
+  --color-good: #17714a;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-paper text-body font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-bold text-ink; letter-spacing: -0.015em; }
+  h1 { @apply text-2xl sm:text-3xl leading-tight; }
+  h2 { @apply text-xl sm:text-2xl leading-tight; }
+  h3 { @apply text-base; }
+  button, select, label, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  input, select, textarea { @apply bg-white; }
+}
+
+/* A utility so the button variants below can @apply it. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent px-4 text-sm font-semibold transition-colors disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .btn-red { @apply btn bg-brand text-white enabled:hover:bg-brand-dark; }
+  a.btn-red:hover { @apply bg-brand-dark; }
+  .btn-black { @apply btn bg-ink text-white hover:bg-[#333]; }
+  .btn-line { @apply btn border-line bg-white text-ink hover:border-ink; }
+  .btn-sm { @apply min-h-9 px-3 text-[13px]; }
+  .field { @apply min-h-11 w-full rounded-md border border-[#cfcfca] px-3 text-[15px] text-ink placeholder:text-[#8a8a86] focus:border-ink; }
+  .link { @apply font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 hover:text-brand; }
+  .chip { @apply inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3 text-sm whitespace-nowrap hover:border-ink; }
+  /* The one brand device: the lean of the logo's "P" stem. */
+  .slant { clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+  .slant-edge { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
+  .rail { @apply flex gap-3 overflow-x-auto pb-2; scrollbar-width: thin; scroll-snap-type: x proximity; }
+  .rail > * { scroll-snap-align: start; flex-shrink: 0; }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: #fff; }
+}

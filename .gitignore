@@ -1,0 +1,12 @@
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.sqlite3
+backend/staticfiles/
+# Seed artwork and uploads are generated; `manage.py seed` recreates the former.
+backend/media/
+*.log
