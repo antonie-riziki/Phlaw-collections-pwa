@@ -12,6 +12,9 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or ("dev-only-insecure-key" if DEBUG
 if not SECRET_KEY:
     raise ImproperlyConfigured("Set DJANGO_SECRET_KEY (or DJANGO_DEBUG=1 for local development).")
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ON_VERCEL = os.getenv("VERCEL") == "1"
+if ON_VERCEL:
+    ALLOWED_HOSTS.append(".vercel.app")
 CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
 INSTALLED_APPS = [
@@ -64,6 +67,11 @@ TEMPLATES = [{
 
 DATABASES = {"default": dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=60)}
 
+# Supabase's transaction pooler (port 6543) cannot keep prepared statements or server-side cursors.
+if str(DATABASES["default"].get("PORT")) == "6543":
+    DATABASES["default"].update(CONN_MAX_AGE=0, DISABLE_SERVER_SIDE_CURSORS=True)
+    DATABASES["default"].setdefault("OPTIONS", {})["prepare_threshold"] = None
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -103,7 +111,8 @@ SPECTACULAR_SETTINGS = {"TITLE": "Phlaw Collections API", "VERSION": "1.0.0", "S
 
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = "orders@phlaw.example"
-SITE_URL = os.getenv("SITE_URL", "http://localhost:8000")
+_VERCEL_HOST = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+SITE_URL = os.getenv("SITE_URL") or (f"https://{_VERCEL_HOST}" if _VERCEL_HOST else "http://localhost:8000")
 
 SUPPORT_PHONE = os.getenv("SUPPORT_PHONE", "+254700000000")
 SUPPORT_WHATSAPP = os.getenv("SUPPORT_WHATSAPP", "254700000000")

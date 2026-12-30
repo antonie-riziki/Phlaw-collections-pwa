@@ -1,0 +1,9 @@
+.venv
+venv
+node_modules
+frontend/dist
+site
+backend/media
+backend/staticfiles
+*.sqlite3
+.env

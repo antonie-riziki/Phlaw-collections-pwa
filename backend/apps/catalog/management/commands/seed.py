@@ -209,5 +209,6 @@ class Command(BaseCommand):
             email = os.getenv("ADMIN_EMAIL", "admin@phlaw.example")
             password = os.getenv("ADMIN_PASSWORD") or secrets.token_urlsafe(12)
             User.objects.create_superuser(username=email, email=email, password=password, first_name="Owner")
-            self.stdout.write(self.style.WARNING(f"Owner login: {email}  password: {password}  (shown once)"))
+            shown = "set from ADMIN_PASSWORD" if os.getenv("ADMIN_PASSWORD") else f"{password}  (shown once)"
+            self.stdout.write(self.style.WARNING(f"Owner login: {email}  password: {shown}"))
         self.stdout.write(self.style.SUCCESS(f"Seeded {len(products)} mock products."))

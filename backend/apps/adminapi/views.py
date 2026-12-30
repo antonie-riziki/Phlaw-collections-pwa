@@ -2,6 +2,7 @@ import csv
 import secrets
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth.models import Group, User
 from django.contrib.auth.password_validation import validate_password
 from django.core.files.base import ContentFile
@@ -101,6 +102,8 @@ class Upload(APIView):
     section = "products"
 
     def post(self, request):
+        if settings.ON_VERCEL:
+            raise ShopError("Image uploads need cloud storage, which is not set up on this hosted demo yet.")
         upload = request.FILES.get("file")
         if not upload or upload.size > 5 * 1024 * 1024:
             raise ShopError("Choose an image up to 5 MB.")
