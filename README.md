@@ -3,6 +3,8 @@
 Mobile-first online department store for Kenya: household goods, clothing, footwear, baby and school essentials.
 **This is a prototype.** Products, customers, orders and reviews are mock data, and payments are simulated.
 
+**Live demo:** https://phlaw-collections.vercel.app
+
 ## Run it locally
 
 Needs Python 3.11+ and Node 20.19+ (or 22.12+).
@@ -51,6 +53,17 @@ order privacy, CSRF, admin roles and the assistant. There are no automated front
 | Product images | Generated SVG illustrations | Upload real photographs in the dashboard |
 | Image storage | Local disk | Cloud object storage or a CDN |
 | Support number | `+254700000000` | Set `SUPPORT_PHONE` and `SUPPORT_WHATSAPP` |
+
+## Vercel deployment
+
+Pushing to `main` redeploys. `vercel.json` and `scripts/vercel-build.sh` publish the React build to the CDN and run
+Django as a serverless function in Frankfurt, next to the Supabase Postgres database (`phlaw-collections`).
+
+- Project environment variables: `DATABASE_URL` (transaction pooler, port 6543), `DJANGO_SECRET_KEY`,
+  `PAYMENT_WEBHOOK_SECRET`, `ADMIN_PASSWORD` (used only when the first owner account is created).
+- Tables live in a private `phlaw` schema, so Supabase's public API does not expose them.
+- Production builds run `migrate` and `seed`. Remove the `seed` line before holding real business data.
+- Image uploads are turned off because the filesystem is read-only; connect cloud storage to enable them.
 
 ## Production checklist
 
